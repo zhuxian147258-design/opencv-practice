@@ -1,0 +1,22 @@
+import  cv2
+ys = cv2.imread('3.png')
+# ys=cv2.resize(ys,dsize=None,fx=0.5,fy=0.5) # 图片缩放
+# ys=cv2.resize(ys,(640,480))
+top,bottom,left,right = 50,50,50,50
+constant = cv2. copyMakeBorder(ys, top, bottom, left, right, borderType=cv2. BORDER_CONSTANT, value= (229,25,80))
+reflect = cv2.copyMakeBorder(ys, top, bottom, left, right, borderType=cv2.BORDER_REFLECT)
+reflect101 = cv2.copyMakeBorder(ys, top, bottom, left, right, borderType=cv2.BORDER_REFLECT101)
+replicate = cv2.copyMakeBorder(ys, top, bottom, left, right, borderType=cv2.BORDER_REPLICATE)
+wrap = cv2.copyMakeBorder(ys, top, bottom, left, right, borderType=cv2.BORDER_WRAP)
+cv2.imshow( 'yuantu', ys)
+# cv2.waitKey(0)
+cv2.imshow( 'CONSTANT', constant)
+# cv2.waitKey(0)
+cv2.imshow( 'REFLECT', reflect)
+# cv2.waitKey(0)
+cv2.imshow( 'REFLECT_101', reflect101)
+# cv2.waitKey(0)
+cv2.imshow(  'REPLICATE', replicate)
+# cv2.waitKey(0)
+cv2.imshow( 'WRAP', wrap)
+cv2.waitKey(0)
